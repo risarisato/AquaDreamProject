@@ -1,0 +1,976 @@
+@charset "UTF-8";
+
+/* 配色・角丸・基本書体：サイト全体の色を変える場合は、まずここを編集します。 */
+:root {
+  --ink: #173c4d;
+  --blue: #145e76;
+  --muted: #526b75;
+  --line: #d5e2e5;
+  --tint: #eff6f6;
+  --cream: #f9f5df;
+  --radius: 4px;
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.85;
+  font-size: 16px;
+  font-synthesis: none;
+}
+/* 共通の文字・余白・ボタン。各セクションの個別設定は下にまとめています。 */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 5px;
+}
+button {
+  font: inherit;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+p + p {
+  margin-top: 16px;
+}
+h2 {
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  line-height: 1.6;
+  letter-spacing: 0.045em;
+  font-weight: 650;
+}
+h3 {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #d18419;
+  outline-offset: 5px;
+}
+.wrap {
+  width: min(1120px, calc(100% - 96px));
+  margin-inline: auto;
+}
+.section {
+  padding-block: 100px;
+}
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+.eyebrow.light {
+  color: #d8edf0;
+}
+.lead {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 24px 0 18px;
+}
+.fine {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 13px 28px;
+  border: 1px solid transparent;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 650;
+  border-radius: var(--radius);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+  text-align: center;
+}
+.button:hover {
+  background: #0e4558;
+  transform: translateY(-2px);
+}
+.button.cream {
+  background: var(--cream);
+  color: var(--ink);
+}
+.button.cream:hover {
+  background: #fff;
+}
+.button.outline {
+  background: transparent;
+  border-color: #517684;
+  color: var(--ink);
+  margin-top: 24px;
+}
+.button.outline:hover {
+  background: #fff;
+}
+.button.small {
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 0.875rem;
+}
+.text-link {
+  font-size: 0.9rem;
+  font-weight: 650;
+  display: inline-block;
+  margin-top: 16px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -100px;
+  background: #fff;
+  z-index: 100;
+  padding: 10px;
+}
+.skip:focus {
+  top: 10px;
+}
+/* ヘッダー：団体名の文字とページ内ナビゲーション。 */
+.header {
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4%;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid #e5eded;
+  gap: 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+.brand-sub {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.33em;
+  margin-top: 5px;
+}
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.header nav > a:not(.button) {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+}
+.header nav > a:not(.button):hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.menu-toggle {
+  display: none;
+}
+/* メインビジュアル：画像は index.html の hero-image、暗さは .hero:after で調整します。 */
+.hero {
+  min-height: 660px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #214c5c;
+  isolation: isolate;
+  color: #fff;
+  overflow: hidden;
+}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  z-index: -2;
+}
+.hero:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 37, 53, 0.78),
+    rgba(4, 37, 53, 0.35) 62%,
+    rgba(4, 37, 53, 0.15)
+  );
+  z-index: -1;
+}
+.hero-content {
+  padding-top: 64px;
+  padding-bottom: 90px;
+}
+.hero h1 {
+  font-size: clamp(2.7rem, 5.3vw, 4.9rem);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.hero-copy {
+  margin: 26px 0 30px;
+  font-size: 1.05rem;
+  line-height: 2;
+}
+.hero-caption {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  margin-top: 46px;
+  color: #e7f0f2;
+}
+/* 次回案内：内容は assets/app.js が data/schedule.json から反映します。 */
+.next {
+  position: relative;
+  margin-top: -25px;
+  z-index: 2;
+  background: #fff;
+  box-shadow: 0 12px 48px #123e5110;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 0.85fr;
+  gap: 30px;
+  padding: 38px 36px;
+  border-top: 4px solid var(--blue);
+  border-bottom: 1px solid var(--line);
+}
+.next h2 {
+  font-size: 1.3rem;
+}
+.next .eyebrow {
+  font-size: 0.75rem;
+}
+.badge {
+  display: inline-block;
+  color: var(--blue);
+  background: #eaf3f4;
+  padding: 3px 12px;
+  font-size: 0.875rem;
+  margin-top: 18px;
+}
+.next-info h3 {
+  font-size: 1.1rem;
+}
+.next-info > p {
+  font-size: 0.9rem;
+  margin-top: 10px;
+  color: var(--muted);
+}
+dl {
+  font-size: 0.875rem;
+  margin: 18px 0 0;
+}
+dl div {
+  display: flex;
+  gap: 16px;
+}
+dt {
+  white-space: nowrap;
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+}
+.next-action {
+  align-self: center;
+}
+.next-action .button {
+  padding-inline: 18px;
+  width: 100%;
+  font-size: 0.9rem;
+}
+.next-action p {
+  text-align: center;
+  margin-top: 10px;
+}
+/* 団体・活動紹介。本文の変更は index.html の該当セクションで行います。 */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  column-gap: 90px;
+  row-gap: 40px;
+  align-items: start;
+}
+.about-copy > .lead {
+  margin-top: 0;
+}
+.about-copy > p:not(.lead) {
+  color: var(--muted);
+}
+.location-label {
+  display: block;
+  margin-top: 30px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--blue);
+}
+.tint {
+  background: var(--tint);
+}
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 44px;
+}
+.section-head > p {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+/* 活動写真：画像全体を表示します。写真・説明文は index.html で差し替えます。 */
+.activity-gallery {
+  grid-column: 1 / -1;
+}
+.activity-gallery > h3 {
+  margin-bottom: 24px;
+}
+.gallery-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 28px;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px 20px;
+}
+.activity-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+.activity-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.activity-gallery figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+/* 開催予定・過去記録：一覧の行は JavaScript で生成されます。 */
+.schedule-heading {
+  margin-bottom: 20px;
+}
+.history-heading {
+  margin-top: 48px;
+}
+.history-hint {
+  margin-bottom: 16px;
+}
+.history-scroll {
+  /* 枠の高さ：最大32rem、狭い画面では画面高の65%。最初の指定は旧ブラウザー用です。 */
+  max-height: 32rem;
+  max-height: min(32rem, 65svh);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--blue) var(--tint);
+}
+.history-scroll:focus-visible {
+  outline: 3px solid #d18419;
+  outline-offset: 5px;
+}
+.schedule-list {
+  border-block: 1px solid var(--line);
+}
+.schedule-list > p {
+  padding: 32px 24px;
+  background: #f8fbfb;
+}
+.schedule-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.schedule-row:last-child {
+  border-bottom: 0;
+}
+.schedule-row time {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.schedule-row p {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+/* 開催予定は項目ごとに改行。過去記録は活動名・人数・天候等を続けて表示します。 */
+.history-content h3,
+.history-content p {
+  display: inline;
+  margin: 0 16px 0 0;
+}
+/* 開催記録の写真：各行の下に常時表示。写真の追加先はschedule.jsonのphotosです。 */
+.record-photo-gallery {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 20px;
+  padding: 0 8px 24px;
+}
+.record-photo-gallery img {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  margin-inline: auto;
+}
+.schedule-state {
+  font-size: 0.875rem;
+  color: var(--blue);
+  text-align: right;
+}
+.schedule-note {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 22px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.schedule-note .text-link {
+  flex-shrink: 0;
+  margin-top: 0;
+}
+/* Facebook欄：iframeの高さを変える場合は app.js の height も合わせて変更します。 */
+.reports {
+  background: #e8f1f3;
+}
+.reports-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: start;
+}
+.reports-grid > div > p:not(.eyebrow):not(.lead) {
+  max-width: 430px;
+}
+.facebook-shell {
+  width: 100%;
+  max-width: 500px;
+  justify-self: end;
+}
+.facebook-embed {
+  background: #fff;
+  min-height: 520px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.facebook-embed iframe {
+  border: 0;
+  display: block;
+  max-width: 100%;
+  height: 520px;
+}
+.facebook-embed > p {
+  font-size: 0.9rem;
+  padding: 28px;
+  color: var(--muted);
+}
+.facebook-shell > .fine {
+  margin-top: 12px;
+}
+/* 参加手順・持ち物。 */
+.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin: 44px 0;
+}
+.steps li {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.step-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--blue);
+  font-weight: 700;
+}
+.steps h3 {
+  margin: 14px 0;
+}
+.steps p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.packing {
+  background: #f3f7f7;
+  display: grid;
+  grid-template-columns: 1fr 2.3fr;
+  gap: 32px;
+  padding: 30px 32px;
+  margin: 40px 0;
+}
+.packing h3 {
+  font-size: 1.05rem;
+}
+.packing .fine {
+  margin-top: 10px;
+}
+.center {
+  text-align: center;
+}
+/* 集合場所とGoogleマップ。地図URL・住所は index.html で変更します。 */
+.access-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 90px;
+}
+.access-grid h3 {
+  margin: 26px 0 16px;
+}
+.access-grid p {
+  font-size: 0.95rem;
+}
+.map {
+  display: block;
+  width: 100%;
+  height: 330px;
+  border: 1px solid var(--line);
+  background: #dbe8ea;
+}
+.access-grid .map + .fine {
+  font-size: 0.875rem;
+  margin-top: 10px;
+}
+/* FAQ：開閉はHTMLの details / summary の標準機能です。JavaScriptは不要です。 */
+.faq {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 80px;
+}
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+details {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 38px 22px 0;
+  position: relative;
+  font-size: 1rem;
+  font-weight: 600;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: '+';
+  position: absolute;
+  right: 4px;
+  top: 19px;
+  color: var(--blue);
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+details[open] summary:after {
+  content: '−';
+}
+details p {
+  color: var(--muted);
+  padding: 0 28px 24px 0;
+  font-size: 0.95rem;
+}
+/* お問い合わせ・フッター。 */
+.contact {
+  background: #153f50;
+  color: #fff;
+  padding-block: 70px;
+}
+.contact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+.contact h2 {
+  font-size: 2rem;
+}
+.contact p:not(.eyebrow) {
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+.contact .fine {
+  color: #c3d7df;
+}
+.email {
+  font-family: Georgia, serif;
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  text-underline-offset: 8px;
+}
+.footer {
+  padding-block: 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  font-size: 0.8rem;
+}
+.footer-brand {
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+.footer p {
+  margin-top: 8px;
+}
+.footer > div:last-child {
+  font-size: 0.8rem;
+}
+.footer .fine {
+  font-size: 0.8rem;
+  margin-top: 16px;
+}
+.noscript {
+  padding: 20px;
+  background: #fff5cf;
+}
+/* 画面幅に応じた調整。基本設定を上書きするため、通常のスタイルより後に置きます。 */
+@media (min-width: 1600px) {
+  .hero {
+    min-height: 740px;
+  }
+}
+@media (max-width: 1100px) {
+  .header nav {
+    gap: 15px;
+  }
+  .header nav > a:not(.button) {
+    font-size: 0.8rem;
+  }
+  .brand {
+    font-size: 0.95rem;
+  }
+  .next {
+    grid-template-columns: 1fr 1.4fr;
+  }
+  .next-action {
+    grid-column: 2;
+    max-width: 280px;
+  }
+  .about,
+  .reports-grid,
+  .access-grid {
+    gap: 48px;
+  }
+  .wrap {
+    width: calc(100% - 64px);
+  }
+}
+/* 900px以下：ハンバーガーメニュー。app.js の 901px の判定と対になっています。 */
+@media (max-width: 900px) {
+  .header {
+    min-height: 78px;
+    padding-inline: 24px;
+  }
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: 1px solid var(--line);
+    width: 46px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    display: block;
+    height: 2px;
+    width: 21px;
+    background: var(--ink);
+  }
+  .menu-toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  .header nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #fff;
+    padding: 24px;
+    box-shadow: 0 16px 24px #153f501a;
+    max-height: calc(100dvh - 78px);
+    overflow: auto;
+  }
+  .header nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .header nav > a:not(.button) {
+    padding: 13px 0;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .header nav > .button {
+    margin-top: 20px;
+  }
+  .section {
+    padding-block: 72px;
+  }
+  .hero {
+    min-height: 610px;
+  }
+  .section-head {
+    display: block;
+  }
+  .section-head > p {
+    margin-top: 16px;
+  }
+  .schedule-note {
+    display: block;
+  }
+  .schedule-note .text-link {
+    margin-top: 12px;
+  }
+  .contact-inner {
+    align-items: start;
+  }
+  .faq {
+    gap: 40px;
+  }
+  .reports-grid {
+    gap: 32px;
+  }
+}
+/* 640px以下：スマートフォン向けに各セクションを縦並びにします。 */
+@media (max-width: 640px) {
+  .gallery-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .gallery-grid {
+    gap: 20px 16px;
+  }
+  html {
+    scroll-padding-top: 95px;
+  }
+  .wrap {
+    width: calc(100% - 40px);
+  }
+  .header {
+    padding-inline: 20px;
+  }
+  .hero {
+    min-height: 600px;
+  }
+  .hero-content {
+    padding-top: 50px;
+    padding-bottom: 70px;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+  .hero .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+  .hero-copy {
+    font-size: 0.95rem;
+  }
+  .hero-caption {
+    margin-top: 36px;
+    font-size: 0.65rem;
+  }
+  .hero-image {
+    object-position: 60% center;
+  }
+  .next {
+    padding: 28px 24px;
+    gap: 24px;
+    grid-template-columns: 1fr;
+    margin-top: -16px;
+  }
+  .next-action {
+    grid-column: auto;
+    max-width: none;
+  }
+  .next h2 {
+    font-size: 1.4rem;
+  }
+  .next .eyebrow {
+    margin-bottom: 8px;
+  }
+  .badge {
+    margin-top: 12px;
+  }
+  .next-info {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .next-info h3 {
+    font-size: 1.1rem;
+  }
+  .next-info dl div {
+    display: block;
+  }
+  .next-info dl div + div {
+    margin-top: 10px;
+  }
+  .section {
+    padding-block: 60px;
+  }
+  .about,
+  .reports-grid,
+  .access-grid,
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .about-copy .lead {
+    font-size: 1.1rem;
+  }
+  .section-head {
+    margin-bottom: 30px;
+  }
+  .schedule-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 22px 8px;
+  }
+  .schedule-state {
+    text-align: left;
+  }
+  .reports-grid {
+    gap: 28px;
+  }
+  .facebook-shell {
+    justify-self: center;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin: 30px 0;
+  }
+  .steps li {
+    padding-top: 18px;
+  }
+  .steps h3 {
+    margin: 8px 0;
+  }
+  .packing {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px;
+  }
+  .packing p {
+    font-size: 0.95rem;
+  }
+  .map {
+    height: 300px;
+  }
+  .contact {
+    padding-block: 50px;
+  }
+  .contact-inner {
+    display: block;
+  }
+  .contact-inner > div + div {
+    margin-top: 32px;
+  }
+  .contact h2 {
+    font-size: 1.8rem;
+  }
+  .email {
+    font-size: 1.35rem;
+    overflow-wrap: anywhere;
+  }
+  .footer {
+    display: block;
+    padding-block: 32px;
+  }
+  .footer > div + div {
+    margin-top: 24px;
+  }
+  .faq {
+    gap: 24px;
+  }
+  .hero .button {
+    padding-inline: 22px;
+  }
+  .button {
+    max-width: 100%;
+  }
+  .next dl {
+    line-height: 1.8;
+  }
+}
+/* OSで「動きを減らす」を選んだ利用者には、スクロール等のアニメーションを止めます。 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+  }
+}
