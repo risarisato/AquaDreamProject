@@ -3,12 +3,14 @@
 /* 配色・角丸・基本書体：サイト全体の色を変える場合は、まずここを編集します。 */
 :root {
   --ink: #173c4d;
-  --blue: #145e76;
-  --muted: #526b75;
-  --line: #d5e2e5;
-  --tint: #eff6f6;
-  --cream: #f9f5df;
-  --radius: 4px;
+  --blue: #006b88;
+  --sea: #008578;
+  --muted: #425f6b;
+  --line: #b4cfd6;
+  --tint: #e1f1ee;
+  --cream: #fff3d4;
+  --radius: 14px;
+  --shadow: 0 10px 28px #123d4b17;
   font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
   color: var(--ink);
   background: #fff;
@@ -47,7 +49,7 @@ h2 {
   font-size: clamp(1.65rem, 3.2vw, 2.5rem);
   line-height: 1.6;
   letter-spacing: 0.045em;
-  font-weight: 650;
+  font-weight: 750;
 }
 h3 {
   font-size: 1.2rem;
@@ -72,6 +74,10 @@ summary:focus-visible {
   padding-block: 100px;
 }
 .eyebrow {
+  display: table;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: #dceef1;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.17em;
@@ -80,6 +86,8 @@ summary:focus-visible {
 }
 .eyebrow.light {
   color: #d8edf0;
+  background: transparent;
+  padding: 0;
 }
 .lead {
   font-size: 1.25rem;
@@ -97,13 +105,14 @@ summary:focus-visible {
   justify-content: center;
   min-height: 54px;
   padding: 13px 28px;
-  border: 1px solid transparent;
-  background: var(--blue);
+  border: 2px solid transparent;
+  background: linear-gradient(120deg, var(--blue), #007d86);
   color: #fff;
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 650;
   border-radius: var(--radius);
+  box-shadow: 0 5px 14px #006b8826;
   transition:
     background 0.2s,
     transform 0.2s;
@@ -121,13 +130,13 @@ summary:focus-visible {
   background: #fff;
 }
 .button.outline {
-  background: transparent;
-  border-color: #517684;
-  color: var(--ink);
+  background: #fff;
+  border-color: var(--blue);
+  color: var(--blue);
   margin-top: 24px;
 }
 .button.outline:hover {
-  background: #fff;
+  background: var(--tint);
 }
 .button.small {
   min-height: 44px;
@@ -170,10 +179,12 @@ summary:focus-visible {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid #e5eded;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px 18px #123d4b0a;
   gap: 24px;
 }
 .brand {
+  color: var(--blue);
   display: flex;
   align-items: center;
   text-decoration: none;
@@ -268,13 +279,55 @@ summary:focus-visible {
   margin-top: -25px;
   z-index: 2;
   background: #fff;
-  box-shadow: 0 12px 48px #123e5110;
+  box-shadow: 0 0 0 6px #f2c4001a, 0 16px 44px #123e511a;
   display: grid;
   grid-template-columns: 1fr 1.35fr 0.85fr;
   gap: 30px;
   padding: 38px 36px;
-  border-top: 4px solid var(--blue);
-  border-bottom: 1px solid var(--line);
+  border: 3px solid #f2c400;
+  border-top-width: 6px;
+  border-radius: var(--radius);
+}
+/* 黄色い枠の光だけを5秒で時計回りに2周させます。 */
+@property --next-frame-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.next::before {
+  content: '';
+  position: absolute;
+  inset: -6px -3px -3px;
+  padding: 6px 3px 3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--next-frame-angle),
+    transparent 0deg 270deg,
+    #fff7a3 315deg,
+    #d99b00 350deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  animation: next-frame-clockwise 5s linear 1;
+}
+@keyframes next-frame-clockwise {
+  from {
+    --next-frame-angle: 0deg;
+    opacity: 0;
+  }
+  5%,
+  95% {
+    opacity: 1;
+  }
+  to {
+    --next-frame-angle: 720deg;
+    opacity: 0;
+  }
 }
 .next h2 {
   font-size: 1.3rem;
@@ -283,15 +336,18 @@ summary:focus-visible {
   font-size: 0.75rem;
 }
 .badge {
+  border-radius: 99px;
+  font-weight: 700;
   display: inline-block;
-  color: var(--blue);
-  background: #eaf3f4;
+  color: #fff;
+  background: var(--blue);
   padding: 3px 12px;
   font-size: 0.875rem;
   margin-top: 18px;
 }
 .next-info h3 {
-  font-size: 1.1rem;
+  color: var(--blue);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
 }
 .next-info > p {
   font-size: 0.9rem;
@@ -320,6 +376,19 @@ dd {
   padding-inline: 18px;
   width: 100%;
   font-size: 0.9rem;
+  min-height: 60px;
+  font-weight: 750;
+  animation: next-apply-glow 2.4s ease-in-out 2;
+}
+/* 申込ボタンの周囲をやさしく強調し、2回で止めます。 */
+@keyframes next-apply-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #00857800, 0 5px 14px #006b8826;
+  }
+  50% {
+    box-shadow: 0 0 0 7px #00857820, 0 8px 22px #006b8833;
+  }
 }
 .next-action p {
   text-align: center;
@@ -340,6 +409,8 @@ dd {
   color: var(--muted);
 }
 .location-label {
+  border-left: 4px solid var(--sea);
+  padding-left: 14px;
   display: block;
   margin-top: 30px;
   font-size: 0.75rem;
@@ -347,7 +418,7 @@ dd {
   color: var(--blue);
 }
 .tint {
-  background: var(--tint);
+  background: linear-gradient(135deg, var(--tint), #e7f2f8);
 }
 .section-head {
   display: flex;
@@ -382,6 +453,11 @@ dd {
 .activity-gallery figure {
   min-width: 0;
   margin: 0;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: var(--shadow);
 }
 .activity-gallery img {
   display: block;
@@ -389,7 +465,13 @@ dd {
   height: auto;
   border-radius: var(--radius);
 }
+.gallery-grid img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
 .activity-gallery figcaption {
+  padding: 2px 4px 4px;
+  font-weight: 600;
   margin-top: 8px;
   color: var(--muted);
   font-size: 0.875rem;
@@ -398,6 +480,8 @@ dd {
 /* 開催予定・過去記録：一覧の行は JavaScript で生成されます。 */
 .schedule-heading {
   margin-bottom: 20px;
+  padding-left: 14px;
+  border-left: 4px solid var(--sea);
 }
 .history-heading {
   margin-top: 48px;
@@ -418,7 +502,10 @@ dd {
   outline-offset: 5px;
 }
 .schedule-list {
-  border-block: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
 }
 .schedule-list > p {
   padding: 32px 24px;
@@ -429,13 +516,18 @@ dd {
   grid-template-columns: 180px minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
-  padding: 24px 12px;
+  padding: 24px;
   border-bottom: 1px solid var(--line);
 }
 .schedule-row:last-child {
   border-bottom: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.schedule-row:nth-child(even) {
+  background: #edf5f7;
 }
 .schedule-row time {
+  color: var(--blue);
   font-weight: bold;
   font-size: 1.1rem;
 }
@@ -464,6 +556,12 @@ dd {
   margin-inline: auto;
 }
 .schedule-state {
+  justify-self: end;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-weight: 700;
   font-size: 0.875rem;
   color: var(--blue);
   text-align: right;
@@ -483,7 +581,8 @@ dd {
 }
 /* Facebook欄：iframeの高さを変える場合は app.js の height も合わせて変更します。 */
 .reports {
-  background: #e8f1f3;
+  background: linear-gradient(120deg, #dfedf5, #e0f1ed);
+  border-block: 1px solid var(--line);
 }
 .reports-grid {
   display: grid;
@@ -500,6 +599,8 @@ dd {
   justify-self: end;
 }
 .facebook-embed {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   background: #fff;
   min-height: 520px;
   width: 100%;
@@ -533,13 +634,21 @@ dd {
   margin: 44px 0;
 }
 .steps li {
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--sea);
+  border-radius: var(--radius);
+  padding: 24px;
+  background: #edf5f7;
+  box-shadow: var(--shadow);
 }
 .step-label {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--blue);
   font-size: 0.75rem;
   letter-spacing: 0.15em;
-  color: var(--blue);
+  color: #fff;
   font-weight: 700;
 }
 .steps h3 {
@@ -550,7 +659,10 @@ dd {
   font-size: 0.95rem;
 }
 .packing {
-  background: #f3f7f7;
+  background: #fff1d5;
+  border: 1px solid #ebdfc3;
+  border-left: 5px solid #c99538;
+  border-radius: var(--radius);
   display: grid;
   grid-template-columns: 1fr 2.3fr;
   gap: 32px;
@@ -579,6 +691,8 @@ dd {
   font-size: 0.95rem;
 }
 .map {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   display: block;
   width: 100%;
   height: 330px;
@@ -596,7 +710,17 @@ dd {
   gap: 80px;
 }
 .faq-list {
-  border-top: 1px solid var(--line);
+  background: #edf5f7;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding-inline: 22px;
+  box-shadow: var(--shadow);
+}
+details:last-child {
+  border-bottom: 0;
+}
+details[open] summary {
+  color: var(--blue);
 }
 details {
   border-bottom: 1px solid var(--line);
@@ -631,8 +755,8 @@ details p {
 }
 /* お問い合わせ・フッター。 */
 .contact {
-  background: #153f50;
-  color: #fff;
+  background: linear-gradient(120deg, #dfedf5, #e0f1ed);
+  color: var(--ink);
   padding-block: 70px;
 }
 .contact-inner {
@@ -649,9 +773,10 @@ details p {
   font-size: 0.95rem;
 }
 .contact .fine {
-  color: #c3d7df;
+  color: var(--muted);
 }
 .email {
+  color: var(--blue);
   font-family: Georgia, serif;
   font-size: clamp(1.3rem, 2.4vw, 2rem);
   text-underline-offset: 8px;
@@ -898,6 +1023,7 @@ details p {
   }
   .schedule-state {
     text-align: left;
+    justify-self: start;
   }
   .reports-grid {
     gap: 28px;
@@ -972,5 +1098,6 @@ details p {
   *:before,
   *:after {
     transition: none !important;
+    animation: none !important;
   }
 }
