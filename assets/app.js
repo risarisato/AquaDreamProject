@@ -109,6 +109,18 @@ async function loadSchedule() {
     if (typeof data.note === 'string')
       document.querySelector('#schedule-note').textContent = data.note;
     const events = [...data.events].sort((a, b) => a.date.localeCompare(b.date));
+    // 実施済みの参加人数を累計します。未入力・中止・開催予定は集計しません。
+    const totalParticipants = events.reduce((total, event) => {
+      if (
+        event.status === 'completed' &&
+        Number.isInteger(event.participants) &&
+        event.participants >= 0
+      )
+        return total + event.participants;
+      return total;
+    }, 0);
+    document.querySelector('#schedule-title').textContent =
+      `年間スケジュール：累計参加ボランティア${totalParticipants.toLocaleString('ja-JP')}人`;
     const today = todayJst();
     // 次回枠には翌日以降の予定を表示。当日分は一覧だけに出し、終了後の募集表示を避けます。
     const next = events.find((event) => event.status === 'scheduled' && event.date > today);
