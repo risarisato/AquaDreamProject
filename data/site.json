@@ -1,0 +1,47 @@
+{
+  "menu": {
+    "open": "メニューを開く",
+    "close": "メニューを閉じる",
+    "desktop": "(min-width: 901px)"
+  },
+  "scheduleTitle": "年間スケジュール：累計参加ボランティア{count}人",
+  "states": {
+    "scheduled": "開催予定",
+    "completed": "実施済み",
+    "cancelled": "中止"
+  },
+  "messages": {
+    "photoError": "写真を読み込めませんでした。",
+    "emptyUpcoming": "次回以降の日程を確認中です。確定後、こちらにお知らせします。",
+    "emptyHistory": "過去の開催記録はまだ掲載されていません。",
+    "scheduleError": "開催予定を読み込めませんでした。主催者の予定表またはお問い合わせ先でご確認ください。",
+    "historyError": "開催記録を読み込めませんでした。",
+    "nextError": "開催情報の読み込み失敗",
+    "nextDateError": "開催日は主催者へご確認ください",
+    "facebookError": "Facebookを表示できませんでした。活動報告へのリンクをご利用ください。",
+    "past": "日程経過・実施未確認",
+    "today": "本日の予定・開催状況要確認"
+  },
+  "facebook": {
+    "url": "https://www.facebook.com/plugins/page.php",
+    "attributes": {
+      "title": "Aqua Dream ProjectのFacebookタイムライン",
+      "height": "520",
+      "loading": "lazy",
+      "allow": "encrypted-media; picture-in-picture; web-share",
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    },
+    "params": {
+      "href": "https://www.facebook.com/profile.php?id=100080773555209",
+      "tabs": "timeline",
+      "height": "520",
+      "small_header": "true",
+      "adapt_container_width": "true",
+      "hide_cover": "false",
+      "show_facepile": "false"
+    },
+    "minWidth": 180,
+    "maxWidth": 500,
+    "resizeDelay": 250
+  }
+}

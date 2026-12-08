@@ -2,19 +2,28 @@
   "updatedAt": "2026-12-05",
   "applicationUrl": "https://docs.google.com/forms/d/1lMsUn_gMh31fNuio1CMulsNH0IWu4Lx8f-tbX2BbsYU/viewform",
   "note": "",
+  "nextSection": {
+    "eyebrow": "NEXT BEACH CLEAN",
+    "title": "次回のビーチクリーン",
+    "status": "日程確認中",
+    "date": "次回の開催日は確認中です",
+    "description": "日程・受付状況を確認のうえ、参加申込フォームへお進みください。",
+    "placeLabel": "活動場所",
+    "place": "幕張の浜",
+    "meetingPlaceLabel": "集合場所",
+    "meetingPlace": "JFA夢フィールド クラブハウス前",
+    "accessLabel": "集合場所を確認する",
+    "accessUrl": "#access",
+    "applyLabel": "参加申込フォーム",
+    "applyNewTabLabel": "（別タブ）",
+    "applyNote": "Googleフォームが開きます"
+  },
   "events": [
     {
       "date": "2026-02-07",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 22,
-      "weather": "小雪",
-      "note": "",
       "photos": [
         {
           "src": "assets/records/2026-02-07.jpg",
@@ -23,20 +32,23 @@
           "height": 1684,
           "sourcePage": 10
         }
+      ],
+      "dateLabel": "2026年2月7日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：22人 ／ 天候：小雪"
       ]
     },
     {
       "date": "2026-03-07",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 40,
-      "weather": "晴",
-      "note": "",
       "photos": [
         {
           "src": "assets/records/2026-03-07.jpg",
@@ -45,20 +57,23 @@
           "height": 1684,
           "sourcePage": 9
         }
+      ],
+      "dateLabel": "2026年3月7日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：40人 ／ 天候：晴"
       ]
     },
     {
       "date": "2026-04-04",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 70,
-      "weather": "雨",
-      "note": "",
       "photos": [
         {
           "src": "assets/records/2026-04-04.jpg",
@@ -67,20 +82,23 @@
           "height": 1684,
           "sourcePage": 8
         }
+      ],
+      "dateLabel": "2026年4月4日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：70人 ／ 天候：雨"
       ]
     },
     {
       "date": "2026-05-10",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 150,
-      "weather": "晴",
-      "note": "日程変更",
       "photos": [
         {
           "src": "assets/records/2026-05-10.jpg",
@@ -89,20 +107,24 @@
           "height": 1684,
           "sourcePage": 7
         }
+      ],
+      "dateLabel": "2026年5月10日(日)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：150人 ／ 天候：晴",
+        "日程変更"
       ]
     },
     {
       "date": "2026-06-06",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 102,
-      "weather": "晴",
-      "note": "",
       "photos": [
         {
           "src": "assets/records/2026-06-06.jpg",
@@ -111,20 +133,23 @@
           "height": 1684,
           "sourcePage": 6
         }
+      ],
+      "dateLabel": "2026年6月6日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：102人 ／ 天候：晴"
       ]
     },
     {
       "date": "2026-07-04",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 150,
-      "weather": "晴",
-      "note": "ブルーサンタ",
       "photos": [
         {
           "src": "assets/records/2026-07-04.jpg",
@@ -133,20 +158,24 @@
           "height": 1684,
           "sourcePage": 5
         }
+      ],
+      "dateLabel": "2026年7月4日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：150人 ／ 天候：晴",
+        "ブルーサンタ"
       ]
     },
     {
       "date": "2026-08-01",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 380,
-      "weather": "晴",
-      "note": "",
       "photos": [
         {
           "src": "assets/records/2026-08-01.jpg",
@@ -155,20 +184,23 @@
           "height": 1684,
           "sourcePage": 4
         }
+      ],
+      "dateLabel": "2026年8月1日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：380人 ／ 天候：晴"
       ]
     },
     {
       "date": "2026-09-05",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 150,
-      "weather": "曇",
-      "note": "World Creanupday",
       "photos": [
         {
           "src": "assets/records/2026-09-05.jpg",
@@ -177,20 +209,24 @@
           "height": 1684,
           "sourcePage": 3
         }
+      ],
+      "dateLabel": "2026年9月5日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：150人 ／ 天候：曇",
+        "World Creanupday"
       ]
     },
     {
       "date": "2026-10-03",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 100,
-      "weather": "晴",
-      "note": "",
       "photos": [
         {
           "src": "assets/records/2026-10-03.jpg",
@@ -199,20 +235,23 @@
           "height": 1684,
           "sourcePage": 2
         }
+      ],
+      "dateLabel": "2026年10月3日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：100人 ／ 天候：晴"
       ]
     },
     {
       "date": "2026-11-07",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 100,
-      "weather": "晴",
-      "note": "",
       "photos": [
         {
           "src": "assets/records/2026-11-07.jpg",
@@ -221,30 +260,54 @@
           "height": 1684,
           "sourcePage": 1
         }
+      ],
+      "dateLabel": "2026年11月7日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：100人 ／ 天候：晴"
       ]
     },
     {
       "date": "2026-12-05",
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
       "status": "completed",
       "participants": 100,
-      "weather": "晴れ",
-      "note": "幕張の浜SDGsアワード"
+      "dateLabel": "2026年12月5日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": [
+        "参加人数：100人 ／ 天候：晴れ",
+        "幕張の浜SDGsアワード"
+      ]
     },
     {
       "date": "2027-01-02",
+      "announcement": {
+        "status": "開催予定",
+        "date": "2027年1月2日(土)：三賀日",
+        "description": "幕張の浜ビーチクリーン ／ 09:45 集合 ／ 活動 10:00〜11:00 ／ 受付状況は申込フォームより。寒さが予想されます、暖かい服装でご参加ください。",
+        "place": "幕張の浜",
+        "meetingPlace": "JFA夢フィールドクラブハウス前"
+      },
       "title": "幕張の浜ビーチクリーン",
-      "meetingTime": "09:45",
-      "meetingPlace": "JFA夢フィールドクラブハウス前",
-      "startTime": "10:00",
-      "endTime": "11:00",
-      "place": "幕張の浜",
-      "status": "scheduled"
+      "status": "scheduled",
+      "dateLabel": "2027年1月2日(土)",
+      "details": [
+        "09:45 集合",
+        "集合場所：JFA夢フィールドクラブハウス前",
+        "活動時間：10:00〜11:00",
+        "活動場所：幕張の浜"
+      ],
+      "record": []
     }
   ],
   "source": "ユーザー提供の開催予定・過去の開催記録",

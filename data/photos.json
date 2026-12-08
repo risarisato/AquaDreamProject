@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "src": "assets/hero-beach.png",
+    "alt": "青空の下に広がる砂浜と、波が打ち寄せる海岸線",
+    "width": 1027,
+    "height": 623
+  },
+  "activity-1": {
+    "src": "assets/activity-1.png",
+    "alt": "海沿いの砂浜で、ごみを拾う参加者",
+    "width": 521,
+    "height": 350,
+    "caption": "海辺でのビーチクリーン"
+  },
+  "activity-2": {
+    "src": "assets/activity-2.png",
+    "alt": "砂浜に集まる参加者",
+    "width": 642,
+    "height": 445,
+    "caption": "砂浜に集まる参加者"
+  },
+  "activity-3": {
+    "src": "assets/activity-3.png",
+    "alt": "集められたごみ",
+    "width": 631,
+    "height": 336,
+    "caption": "集められたごみ"
+  },
+  "activity-4": {
+    "src": "assets/activity-4.png",
+    "alt": "ごみ分別の様子",
+    "width": 647,
+    "height": 463,
+    "caption": "ごみ分別の様子"
+  },
+  "activity-5": {
+    "src": "assets/activity-5.png",
+    "alt": "清掃道具とごみ袋",
+    "width": 545,
+    "height": 367,
+    "caption": "清掃道具とごみ袋"
+  }
+}
