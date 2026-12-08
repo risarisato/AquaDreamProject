@@ -69,15 +69,13 @@
       </nav>
     </header>
     <main id="main">
-      <!-- メインビジュアル：写真は下のsrc、代替説明はalt、見出しと紹介文はhero-contentで変更します。 -->
+      <!-- メインビジュアル：写真・代替説明はdata/photos.json、見出しと紹介文はhero-contentで変更します。 -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <img
           class="hero-image"
-          src="assets/hero-beach.png"
-          alt="青空の下に広がる砂浜と、波が打ち寄せる海岸線"
+          data-photo="hero"
+          alt=""
           fetchpriority="high"
-          width="1027"
-          height="623"
         />
         <div class="hero-content wrap">
           <p class="eyebrow light">AQUA DREAM PROJECT · CHIBA ・ MAKUHARI</p>
@@ -89,41 +87,42 @@
           <p class="hero-caption">THINK GLOBALLY, ACT LOCALLY</p>
         </div>
       </section>
-      <!-- 次回案内：日程等はdata/schedule.jsonから自動反映します。下の初期文は未確定時の案内です。 -->
+      <!-- 次回案内：data/schedule.jsonのnextSectionと、次の予定のannouncementから反映します。 -->
       <!-- 申込ボタンのdata-applyはJSでURLを統一する目印です。削除しないでください。 -->
       <section class="next wrap" id="next" aria-labelledby="next-title">
         <div>
-          <p class="eyebrow">NEXT BEACH CLEAN</p>
-          <h2 id="next-title">次回のビーチクリーン</h2>
-          <p class="badge" id="next-status">日程確認中</p>
+          <p class="eyebrow" data-next="eyebrow">NEXT BEACH CLEAN</p>
+          <h2 id="next-title" data-next="title">次回のビーチクリーン</h2>
+          <p class="badge" id="next-status" data-next="status">日程確認中</p>
         </div>
         <div class="next-info" aria-live="polite">
-          <h3 id="next-date">次回の開催日は確認中です</h3>
-          <p id="next-description">
+          <h3 id="next-date" data-next="date">次回の開催日は確認中です</h3>
+          <p id="next-description" data-next="description">
             日程・受付状況を確認のうえ、参加申込フォームへお進みください。
           </p>
           <dl>
             <div>
-              <dt>活動場所</dt>
-              <dd id="next-place">幕張の浜</dd>
+              <dt data-next="placeLabel">活動場所</dt>
+              <dd id="next-place" data-next="place">幕張の浜</dd>
             </div>
             <div>
-              <dt>集合場所</dt>
-              <dd id="next-meeting-place">JFA夢フィールド クラブハウス前</dd>
+              <dt data-next="meetingPlaceLabel">集合場所</dt>
+              <dd id="next-meeting-place" data-next="meetingPlace">JFA夢フィールド クラブハウス前</dd>
             </div>
           </dl>
-          <a href="#access" class="text-link">集合場所を確認する</a>
+          <a href="#access" class="text-link" data-next="accessLabel" data-next-href="accessUrl">集合場所を確認する</a>
         </div>
         <div class="next-action">
           <a
             class="button"
             data-apply
+            data-next="applyLabel"
             href="https://docs.google.com/forms/d/1lMsUn_gMh31fNuio1CMulsNH0IWu4Lx8f-tbX2BbsYU/viewform"
             target="_blank"
             rel="noopener noreferrer"
-            >参加申込フォーム<span class="sr-only">（別タブ）</span></a
+            >参加申込フォーム<span class="sr-only" data-next="applyNewTabLabel">（別タブ）</span></a
           >
-          <p class="fine">Googleフォームが開きます</p>
+          <p class="fine" data-next="applyNote">Googleフォームが開きます</p>
         </div>
       </section>
       <!-- 団体紹介：活動の説明文をここで変更します。 -->
@@ -146,59 +145,49 @@
             <div class="gallery-layout">
               <figure>
                 <img
-                  src="assets/activity-1.png"
-                  alt="海沿いの砂浜で、ごみを拾う参加者"
-                  width="521"
-                  height="350"
+                  data-photo="activity-1"
+                  alt=""
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption>海辺でのビーチクリーン</figcaption>
+                <figcaption></figcaption>
               </figure>
               <div class="gallery-grid">
                 <figure>
                   <img
-                    src="assets/activity-2.png"
-                    alt="砂浜に集まる参加者"
-                    width="642"
-                    height="445"
+                    data-photo="activity-2"
+                    alt=""
                     loading="lazy"
                     decoding="async"
                   />
-                  <figcaption>砂浜に集まる参加者</figcaption>
+                  <figcaption></figcaption>
                 </figure>
                 <figure>
                   <img
-                    src="assets/activity-3.png"
-                    alt="集められたごみ"
-                    width="631"
-                    height="336"
+                    data-photo="activity-3"
+                    alt=""
                     loading="lazy"
                     decoding="async"
                   />
-                  <figcaption>集められたごみ</figcaption>
+                  <figcaption></figcaption>
                 </figure>
                 <figure>
                   <img
-                    src="assets/activity-4.png"
-                    alt="ごみ分別の様子"
-                    width="647"
-                    height="463"
+                    data-photo="activity-4"
+                    alt=""
                     loading="lazy"
                     decoding="async"
                   />
-                  <figcaption>ごみ分別の様子</figcaption>
+                  <figcaption></figcaption>
                 </figure>
                 <figure>
                   <img
-                    src="assets/activity-5.png"
-                    alt="清掃道具とごみ袋"
-                    width="545"
-                    height="367"
+                    data-photo="activity-5"
+                    alt=""
                     loading="lazy"
                     decoding="async"
                   />
-                  <figcaption>清掃道具とごみ袋</figcaption>
+                  <figcaption></figcaption>
                 </figure>
               </div>
             </div>
