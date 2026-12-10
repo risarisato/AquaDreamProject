@@ -16,7 +16,13 @@
   box-sizing: border-box;
 }
 html {
+  scroll-behavior: smooth;
   scroll-padding-top: 100px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 body,
 h1,
@@ -281,6 +287,10 @@ figcaption,
 .schedule-row time,
 .email {
   color: var(--blue);
+}
+#next-description,
+#next-organizer-note {
+  white-space: pre-line;
 }
 .badge,
 .schedule-state,

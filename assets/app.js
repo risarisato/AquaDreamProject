@@ -61,6 +61,9 @@ async function loadPhotos(messages) {
 }
 
 function renderNextEvent(content) {
+  const organizerNote = document.querySelector('#next-organizer-note');
+  organizerNote.textContent = content.organizerNote ?? '';
+  organizerNote.hidden = !organizerNote.textContent;
   document.querySelectorAll('#next [data-next]').forEach((element) => {
     element.firstChild.textContent = content[element.dataset.next];
   });
@@ -121,7 +124,11 @@ function renderSchedule(data, site) {
       }
       row.append(gallery);
     }
-    (isHistory ? history : list).append(row);
+    if (isHistory) {
+      history.prepend(row);
+    } else {
+      list.append(row);
+    }
   }
   if (!list.childElementCount) list.append(textElement('p', site.messages.emptyUpcoming));
   if (!history.childElementCount) history.append(textElement('p', site.messages.emptyHistory));
