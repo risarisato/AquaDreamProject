@@ -5,6 +5,9 @@
     "desktop": "(min-width: 901px)"
   },
   "scheduleTitle": "年間スケジュール：累計参加ボランティア{count}人",
+  "upcomingTitle": "これからの開催予定",
+  "historyTitle": "2026年の開催記録",
+  "historyHint": "枠内を上下にスクロールすると、すべての開催記録をご覧いただけます。",
   "states": {
     "scheduled": "開催予定",
     "completed": "実施済み",

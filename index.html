@@ -12,33 +12,6 @@
     <title>Aqua Dream Project | SDGs：持続可能な開発目標</title>
     <link rel="stylesheet" href="assets/style.css" />
     <script src="assets/app.js" defer></script>
-    <noscript
-      ><style>
-        @media (max-width: 900px) {
-          .header {
-            position: relative;
-            flex-wrap: wrap;
-          }
-          .header nav {
-            display: flex;
-            position: static;
-            flex-wrap: wrap;
-            box-shadow: none;
-            padding: 0;
-            gap: 12px;
-            width: 100%;
-            max-height: none;
-          }
-          .header nav > a:not(.button) {
-            font-size: 0.875rem;
-            padding: 5px 0;
-          }
-          .menu-toggle {
-            display: none;
-          }
-        }
-      </style></noscript
-    >
   </head>
   <body>
     <a class="skip" href="#main">本文へ移動</a>
@@ -47,20 +20,11 @@
       <a class="brand" href="#top" aria-label="Aqua Dream Project ホーム">
         <span>AQUA DREAM<span class="brand-sub">PROJECT</span></span>
       </a>
-      <button
-        class="menu-toggle"
-        aria-label="メニューを開く"
-        aria-controls="navigation"
-        aria-expanded="false"
-      >
-        <span></span><span></span><span></span>
-      </button>
-      <nav id="navigation" aria-label="メインメニュー">
+      <nav aria-label="メインメニュー">
         <a href="#about">私たちの活動</a><a href="#schedule">開催予定</a><a href="#join">参加方法</a
         ><a href="#access">アクセス</a><a href="#faq">よくある質問</a
         ><a
           class="button small"
-          data-apply
           href="https://docs.google.com/forms/d/1lMsUn_gMh31fNuio1CMulsNH0IWu4Lx8f-tbX2BbsYU/viewform"
           target="_blank"
           rel="noopener noreferrer"
@@ -69,12 +33,14 @@
       </nav>
     </header>
     <main id="main">
-      <!-- メインビジュアル：写真・代替説明はdata/photos.json、見出しと紹介文はhero-contentで変更します。 -->
+      <!-- メインビジュアル：写真はimg、見出しと紹介文はhero-contentで変更します。 -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <img
           class="hero-image"
-          data-photo="hero"
-          alt=""
+          src="assets/hero-beach.png"
+          alt="青空の下に広がる砂浜と、波が打ち寄せる海岸線"
+          width="1027"
+          height="623"
           fetchpriority="high"
         />
         <div class="hero-content wrap">
@@ -87,41 +53,27 @@
           <p class="hero-caption">THINK GLOBALLY, ACT LOCALLY</p>
         </div>
       </section>
-      <!-- 次回案内：data/schedule.jsonのnextSectionと、次の予定のannouncementから反映します。 -->
-      <!-- 申込ボタンのdata-applyはJSでURLを統一する目印です。削除しないでください。 -->
+      <!-- 次回案内：data/schedule.jsonのnextSectionと次の予定のannouncementを編集します。 -->
       <section class="next wrap" id="next" aria-labelledby="next-title">
         <div>
           <p class="eyebrow" data-next="eyebrow">NEXT BEACH CLEAN</p>
           <h2 id="next-title" data-next="title">次回のビーチクリーン</h2>
           <p class="badge" id="next-status" data-next="status">日程確認中</p>
         </div>
-        <div class="next-info" aria-live="polite">
+        <div class="next-info">
           <h3 id="next-date" data-next="date">次回の開催日は確認中です</h3>
-          <p id="next-description" data-next="description">
-            日程・受付状況を確認のうえ、参加申込フォームへお進みください。
-          </p>
-          <p id="next-organizer-note" class="fine" hidden></p>
-          <dl>
-            <div>
-              <dt data-next="placeLabel">活動場所</dt>
-              <dd id="next-place" data-next="place">幕張の浜</dd>
-            </div>
-            <div>
-              <dt data-next="meetingPlaceLabel">集合場所</dt>
-              <dd id="next-meeting-place" data-next="meetingPlace">JFA夢フィールド クラブハウス前</dd>
-            </div>
-          </dl>
-          <a href="#access" class="text-link" data-next="accessLabel" data-next-href="accessUrl">集合場所を確認する</a>
+          <p id="next-description" data-next="description">開催情報を読み込んでいます。</p>
+          <p id="next-organizer-note" class="fine" data-next="organizerNote" hidden></p>
+          <a id="next-access" href="#access" class="text-link" data-next="accessLabel">集合場所を確認する</a>
         </div>
         <div class="next-action">
           <a
             class="button"
-            data-apply
-            data-next="applyLabel"
+            id="next-apply"
             href="https://docs.google.com/forms/d/1lMsUn_gMh31fNuio1CMulsNH0IWu4Lx8f-tbX2BbsYU/viewform"
             target="_blank"
             rel="noopener noreferrer"
-            >参加申込フォーム<span class="sr-only" data-next="applyNewTabLabel">（別タブ）</span></a
+            ><span data-next="applyLabel">参加申込フォーム</span><span class="sr-only" data-next="applyNewTabLabel">（別タブ）</span></a
           >
           <p class="fine" data-next="applyNote">Googleフォームが開きます</p>
         </div>
@@ -146,57 +98,66 @@
             <div class="gallery-layout">
               <figure>
                 <img
-                  data-photo="activity-1"
-                  alt=""
+                  src="assets/activity-1.png"
+                  alt="海沿いの砂浜で、ごみを拾う参加者"
+                  width="521"
+                  height="350"
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption></figcaption>
+                <figcaption>海辺でのビーチクリーン</figcaption>
               </figure>
               <div class="gallery-grid">
                 <figure>
                   <img
-                    data-photo="activity-2"
-                    alt=""
+                    src="assets/activity-2.png"
+                    alt="砂浜に集まる参加者"
+                    width="642"
+                    height="445"
                     loading="lazy"
                     decoding="async"
                   />
-                  <figcaption></figcaption>
+                  <figcaption>砂浜に集まる参加者</figcaption>
                 </figure>
                 <figure>
                   <img
-                    data-photo="activity-3"
-                    alt=""
+                    src="assets/activity-3.png"
+                    alt="集められたごみ"
+                    width="631"
+                    height="336"
                     loading="lazy"
                     decoding="async"
                   />
-                  <figcaption></figcaption>
+                  <figcaption>集められたごみ</figcaption>
                 </figure>
                 <figure>
                   <img
-                    data-photo="activity-4"
-                    alt=""
+                    src="assets/activity-4.png"
+                    alt="ごみ分別の様子"
+                    width="647"
+                    height="463"
                     loading="lazy"
                     decoding="async"
                   />
-                  <figcaption></figcaption>
+                  <figcaption>ごみ分別の様子</figcaption>
                 </figure>
                 <figure>
                   <img
-                    data-photo="activity-5"
-                    alt=""
+                    src="assets/activity-5.png"
+                    alt="清掃道具とごみ袋"
+                    width="545"
+                    height="367"
                     loading="lazy"
                     decoding="async"
                   />
-                  <figcaption></figcaption>
+                  <figcaption>清掃道具とごみ袋</figcaption>
                 </figure>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <!-- 日程の編集先はdata/schedule.json。予定・過去記録の行はapp.jsが生成します。 -->
-      <!-- schedule-list / past-schedule-list等のidはJSで使用するため変更しないでください。 -->
+      <!-- 開催予定・記録：data/schedule.json、見出し・案内文はdata/site.jsonを編集します。 -->
       <section class="section wrap" id="schedule">
         <div class="section-head">
           <div>
@@ -204,13 +165,12 @@
             <h2 id="schedule-title">年間スケジュール</h2>
           </div>
         </div>
-        <h3 class="schedule-heading">これからの開催予定</h3>
+        <h3 class="schedule-heading" id="upcoming-title">これからの開催予定</h3>
         <div id="schedule-list" class="schedule-list" aria-live="polite">
-          <p>次回以降の日程を確認中です。</p>
+          <p>開催予定を読み込んでいます。</p>
         </div>
         <div class="schedule-note">
-          <p id="schedule-note">
-          </p>
+          <p id="schedule-note"></p>
           <a
             class="text-link"
             href="https://drive.google.com/file/d/1cQds5nLsh_Ss2sZeQCcl_nld7h_anhI7/view"
@@ -232,17 +192,21 @@
           aria-live="polite"
           tabindex="0"
         >
+          <p>開催記録を読み込んでいます。</p>
         </div>
+        <noscript>
+          <p>開催情報の表示にはJavaScriptが必要です。主催者の予定表をご確認ください。</p>
+        </noscript>
       </section>
       <!-- Facebook：不安定 -->
       <section class="section reports" id="reports">
         <div class="wrap reports-grid">
           <div>
-            <p class="eyebrow">FIELD NOTES：WIP：FB側の不安定のため項目削除予定</p>
+            <p class="eyebrow">FIELD NOTES</p>
             <h2>最新の活動報告</h2>
             <p class="lead">海辺の様子、活動のこと。</p>
             <p>Facebookで発信される活動報告を、こちらからご覧いただけます。</p>
-            <p class="fine" id="facebook-note">
+            <p class="fine">
               表示されない場合は、下のリンクをご利用ください。
             </p>
             <a
@@ -254,8 +218,16 @@
             >
           </div>
           <div class="facebook-shell">
-            <div id="facebook-embed" class="facebook-embed" aria-label="Facebookの活動報告">
-              <p>Facebookの活動報告を読み込みます。</p>
+            <div class="facebook-embed" aria-label="Facebookの活動報告">
+              <iframe
+                title="Aqua Dream ProjectのFacebookタイムライン"
+                src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100080773555209&amp;tabs=timeline&amp;height=520&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false&amp;width=500"
+                width="500"
+                height="520"
+                loading="lazy"
+                allow="encrypted-media; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
             </div>
           </div>
         </div>
@@ -292,7 +264,6 @@
         <div class="center">
           <a
             class="button"
-            data-apply
             href="https://docs.google.com/forms/d/1lMsUn_gMh31fNuio1CMulsNH0IWu4Lx8f-tbX2BbsYU/viewform"
             target="_blank"
             rel="noopener noreferrer"
@@ -396,8 +367,6 @@
           rel="noopener noreferrer"
           >本ホームページ</a
         >
-        <p class="fine">ローカル確認用の改修案 · 情報確認日：2026年12月6日</p>
-        <p class="fine">ローカル確認用の改修案 · 情報確認日：2026年12月7日</p>
       </div>
     </footer>
   </body>
