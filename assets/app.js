@@ -45,10 +45,47 @@ function renderRow(event, isHistory, site, today) {
         decoding: 'async',
       });
       gallery.append(image);
+      observePhoto(image);
     }
     row.append(gallery);
   }
   return row;
+}
+
+function renderScheduleTitle(template, total) {
+  const title = document.querySelector('#schedule-title');
+  const [before, after] = template.split('{count}');
+  if (after === undefined) {
+    title.textContent = template;
+    return;
+  }
+
+  const formatter = new Intl.NumberFormat('ja-JP');
+  const count = textElement('span', formatter.format(total), 'participant-count');
+  title.replaceChildren(before, count, after);
+  if (!observer || !total) return;
+
+  // 読み上げでは途中の数字を追わず、最終人数を伝えます。
+  title.setAttribute('aria-label', title.textContent);
+  count.dataset.total = total;
+  observer.observe(count);
+}
+
+function countUp(count) {
+  const total = Number(count.dataset.total);
+  const formatter = new Intl.NumberFormat('ja-JP');
+  // 桁数が変わっても、見出しの改行位置を保ちます。
+  count.style.width = count.getBoundingClientRect().width + 'px';
+  const startTime = performance.now();
+  const duration = 8000;
+  function update(now) {
+    const progress = motion.matches ? Math.min(1, Math.max(0, now - startTime) / duration) : 1;
+    const value = Math.floor(total * (1 - (1 - progress) ** 2));
+    count.textContent = formatter.format(value);
+    if (progress < 1) requestAnimationFrame(update);
+    else count.style.removeProperty('width');
+  }
+  update(startTime);
 }
 
 function renderSchedule(data, site) {
@@ -71,8 +108,7 @@ function renderSchedule(data, site) {
     event.status === 'completed' && Number.isInteger(event.participants) && event.participants >= 0
       ? event.participants : 0
   ), 0);
-  document.querySelector('#schedule-title').textContent =
-    site.scheduleTitle.replace('{count}', total.toLocaleString('ja-JP'));
+  renderScheduleTitle(site.scheduleTitle, total);
   document.querySelector('#upcoming-title').textContent = site.upcomingTitle;
   document.querySelector('#history-title').textContent = site.historyTitle;
   document.querySelector('#history-hint').textContent = site.historyHint;
@@ -97,6 +133,37 @@ async function start() {
     fetchJson('data/site.json'),
   ]);
   renderSchedule(data, site);
+}
+
+// 写真は読み込みが済んでから、最初に画面に入ったときだけ演出します。
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const observer = motion.matches && 'IntersectionObserver' in window
+  ? new IntersectionObserver(onEnter)
+  : null;
+
+function onEnter(entries) {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    observer.unobserve(target);
+    if (!motion.matches) continue;
+    if (target.matches('.participant-count')) countUp(target);
+    else target.classList.add('is-entering');
+  }
+}
+
+function observePhoto(image) {
+  if (!observer) return;
+  if (image.complete) {
+    if (image.naturalWidth) observer.observe(image);
+  } else {
+    image.addEventListener('load', () => observer.observe(image), { once: true });
+  }
+}
+
+if (observer) {
+  document.querySelectorAll('.section h2, .steps li, .contact-inner')
+    .forEach((element) => observer.observe(element));
+  document.querySelectorAll('.activity-gallery img').forEach(observePhoto);
 }
 
 start().catch((error) => {
