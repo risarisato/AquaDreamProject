@@ -15,6 +15,12 @@ function renderNext(content, applicationUrl) {
     element.textContent = content[element.dataset.next] ?? '';
   });
   const note = document.querySelector('#next-organizer-note');
+  const image = document.querySelector('#next-image');
+  image.hidden = !content.image;
+  if (content.image) {
+    image.src = content.image;
+    image.alt = content.imageAlt ?? '';
+  }
   note.hidden = !content.organizerNote;
   document.querySelector('#next-access').href = content.accessUrl;
   document.querySelector('#next-apply').href = applicationUrl;
@@ -24,10 +30,20 @@ function renderRow(event, isHistory, site, today) {
   const row = textElement('article', '', 'schedule-row');
   const date = textElement('time', event.dateLabel);
   date.dateTime = event.date;
-  const content = textElement('div', '', isHistory ? 'history-content' : 'schedule-content');
+  const content = document.createElement('div');
   content.append(textElement('h3', event.title));
   const lines = isHistory ? event.record : [...event.details, ...event.record];
   content.append(...lines.map((line) => textElement('p', line)));
+  if (event.recordComment) {
+    content.append(textElement('div', event.recordComment, 'record-comment'));
+  }
+  for (const { label, url } of event.recordLinks ?? []) {
+    const item = textElement('div', '・', 'record-link');
+    const link = textElement('a', label);
+    link.href = url;
+    item.append(link);
+    content.append(item);
+  }
   let state = site.states[event.status];
   if (event.status === 'scheduled' && event.date <= today) {
     state = event.date === today ? site.messages.today : site.messages.past;
@@ -52,18 +68,16 @@ function renderRow(event, isHistory, site, today) {
   return row;
 }
 
-function renderScheduleTitle(template, total) {
-  const title = document.querySelector('#schedule-title');
+function renderParticipantCount(title, template, total, animate = false) {
   const [before, after] = template.split('{count}');
   if (after === undefined) {
     title.textContent = template;
     return;
   }
 
-  const formatter = new Intl.NumberFormat('ja-JP');
-  const count = textElement('span', formatter.format(total), 'participant-count');
+  const count = textElement('span', participantFormatter.format(total), 'participant-count');
   title.replaceChildren(before, count, after);
-  if (!observer || !total) return;
+  if (!animate || !observer || !total) return;
 
   // 読み上げでは途中の数字を追わず、最終人数を伝えます。
   title.setAttribute('aria-label', title.textContent);
@@ -73,15 +87,15 @@ function renderScheduleTitle(template, total) {
 
 function countUp(count) {
   const total = Number(count.dataset.total);
-  const formatter = new Intl.NumberFormat('ja-JP');
   // 桁数が変わっても、見出しの改行位置を保ちます。
   count.style.width = count.getBoundingClientRect().width + 'px';
   const startTime = performance.now();
-  const duration = 8000;
+  // 12秒でカウントアップします。
+  const duration = 12000;
   function update(now) {
     const progress = motion.matches ? Math.min(1, Math.max(0, now - startTime) / duration) : 1;
     const value = Math.floor(total * (1 - (1 - progress) ** 2));
-    count.textContent = formatter.format(value);
+    count.textContent = participantFormatter.format(value);
     if (progress < 1) requestAnimationFrame(update);
     else count.style.removeProperty('width');
   }
@@ -108,7 +122,9 @@ function renderSchedule(data, site) {
     event.status === 'completed' && Number.isInteger(event.participants) && event.participants >= 0
       ? event.participants : 0
   ), 0);
-  renderScheduleTitle(site.scheduleTitle, total);
+  const hero = document.querySelector('.hero-participants');
+  renderParticipantCount(hero, site.heroParticipants, total, true);
+  renderParticipantCount(document.querySelector('#schedule-title'), site.scheduleTitle, total);
   document.querySelector('#upcoming-title').textContent = site.upcomingTitle;
   document.querySelector('#history-title').textContent = site.historyTitle;
   document.querySelector('#history-hint').textContent = site.historyHint;
@@ -134,6 +150,8 @@ async function start() {
   ]);
   renderSchedule(data, site);
 }
+
+const participantFormatter = new Intl.NumberFormat('ja-JP');
 
 // 写真は読み込みが済んでから、最初に画面に入ったときだけ演出します。
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');

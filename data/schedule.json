@@ -296,6 +296,21 @@
       "record": [
         "参加人数：120人 ／ 天候：晴れ",
         "幕張の浜SDGsアワード"
+      ],
+      "recordComment": "受賞の様子を動画でアップしました！",
+      "recordLinks": [
+        {
+          "label": "HOPPA幕張ベイパーク様",
+          "url": "https://drive.google.com/file/d/1hEnjF7AqjT-X7-BqdWXQQ-pFOzCyk4dY/view"
+        },
+        {
+          "label": "スマイルリンク様",
+          "url": "https://drive.google.com/file/d/1TND3wcV2jWQajjOusm3UhM2k6x58QhZM/view"
+        },
+        {
+          "label": "個人の部：2名様",
+          "url": "https://drive.google.com/file/d/1AZQ0HuYVVwnVgdlbBPm3UiCLEr3Cd4XE/view"
+        }
       ]
     },
     {
@@ -303,7 +318,10 @@
       "announcement": {
         "status": "開催予定",
         "date": "新年1/2(土)幕張の浜ビーチクリーン&浜のお清め(参加無料)",
-        "description": "【開催日】2027年1月2日(土)10:00〜11:00\n幕張の浜のビーチクリーンを行い、SDGsと地域貢献を実現します。\n1年間の安全を祈願して、浜のお清めを行います。\n\n9:45 JFA夢フィールドクラブハウス前集合\n10:00 浜のお清め・ビーチクリーン開始\n10:50 ゴミ分別\n10:55 集合写真\n11:00 ボランティア証明発行(希望者のみ)\n11:05 ボラゼミ(希望者のみ)\n11:15 撤収",
+        "description": "【開催日】2027年1月2日(土)10:00〜11:00\n幕張の浜のビーチクリーンを行い、SDGsと地域貢献を実現します。\n1年間の安全を祈願して、浜のお清めを行います。",
+        "timetable": "9:45 JFA夢フィールドクラブハウス前集合\n10:00 浜のお清め・ビーチクリーン開始\n10:50 ゴミ分別\n10:55 集合写真\n11:00 ボランティア証明発行(希望者のみ)\n11:05 ボラゼミ(希望者のみ)\n11:15 撤収",
+        "image": "assets/activity-2027.png",
+        "imageAlt": "幕張の浜での清掃風景と、塩とお酒を使った浜のお清めの手順",
         "place": "幕張の浜",
         "meetingPlace": "JFA夢フィールドクラブハウス前"
       },
