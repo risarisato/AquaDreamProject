@@ -18,7 +18,7 @@
     <!-- ヘッダー：団体名の表記とナビゲーション項目を編集します。hrefは各sectionのidです。 -->
     <header class="header">
       <a class="brand" href="#top" aria-label="Aqua Dream Project ホーム">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <img src="assets/logo.jpg" alt="" width="539" height="606" />
         <span>AQUA DREAM<span class="brand-sub">PROJECT</span></span>
       </a>
       <nav aria-label="メインメニュー">
@@ -47,6 +47,7 @@
         <div class="hero-content wrap">
           <p class="eyebrow light">AQUA DREAM PROJECT · CHIBA ・ MAKUHARI</p>
           <h1 id="hero-title"><span>この海を、</span><br /><span>未来につなぐ。</span></h1>
+          <div class="hero-participants" role="group"></div>
           <p class="hero-copy">
             海を想う気持ちを、小さな一歩に。<br />幕張の浜で、ビーチクリーンに参加しませんか。
           </p>
@@ -65,6 +66,10 @@
           <div class="next-info">
             <h3 id="next-date" data-next="date">次回の開催日は確認中です</h3>
             <p id="next-description" data-next="description">開催情報を読み込んでいます。</p>
+            <div class="next-details">
+              <p data-next="timetable"></p>
+              <img id="next-image" alt="" hidden>
+            </div>
             <p id="next-organizer-note" class="fine" data-next="organizerNote" hidden></p>
             <a id="next-access" href="#access" class="text-link" data-next="accessLabel">集合場所を確認する</a>
           </div>
@@ -162,12 +167,8 @@
       </section>
       <!-- 開催予定・記録：data/schedule.json、見出し・案内文はdata/site.jsonを編集します。 -->
       <section class="section wrap" id="schedule">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">SCHEDULE</p>
-            <h2 id="schedule-title">年間スケジュール</h2>
-          </div>
-        </div>
+        <p class="eyebrow">SCHEDULE</p>
+        <h2 id="schedule-title">年間スケジュール</h2>
         <h3 class="schedule-heading" id="upcoming-title">これからの開催予定</h3>
         <div id="schedule-list" class="schedule-list" aria-live="polite">
           <p>開催予定を読み込んでいます。</p>
